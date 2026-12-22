@@ -48,30 +48,31 @@ function draw() { // define a function called 'draw'
         const height = (data[data.length - i] / 255) * canvas.height / 2;
         const nextHeight = (data[data.length - i - 1] / 255) * canvas.height / 2;
 
-        ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+        const brightness = (height / (canvas.height / 2)) * 50
+        const clampedBrightness = Math.min(Math.max(40, brightness), 80);
+
+        ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, ${clampedBrightness}%)`;
+        ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+        ctx.lineWidth = 2.5;
 
         ctx.beginPath();
         ctx.moveTo((i * barWidth) + 1, (canvas.height / 2) - height);
         ctx.lineTo(((i + 1) * barWidth) + 1, (canvas.height / 2) - nextHeight);
-        ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
         ctx.stroke();
 
         ctx.beginPath();
         ctx.moveTo((i * barWidth) + 1, (canvas.height / 2) + height);
         ctx.lineTo(((i + 1) * barWidth) + 1, (canvas.height / 2) + nextHeight);
-        ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
         ctx.stroke();
 
         ctx.beginPath();
         ctx.moveTo(canvas.width - (i * barWidth) - 1, (canvas.height / 2) - height);
         ctx.lineTo(canvas.width - ((i + 1) * barWidth) - 1, (canvas.height / 2) - nextHeight);
-        ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
         ctx.stroke();
 
         ctx.beginPath();
         ctx.moveTo(canvas.width - (i * barWidth) - 1, (canvas.height / 2) + height);
         ctx.lineTo(canvas.width - ((i + 1) * barWidth) - 1, (canvas.height / 2) + nextHeight);
-        ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
         ctx.stroke();
 
         //Left side
