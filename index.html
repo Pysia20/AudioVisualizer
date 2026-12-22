@@ -3,11 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <title>Audio Visualizer</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
+    <div class="visualizer">
+        <canvas id="canvas" width="1200" height="675"></canvas>
+
+        <div class="controls">
+            <input type="file" id="file" accept="audio/*">
+            <audio id="audio" controls></audio>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

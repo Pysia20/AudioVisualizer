@@ -43,7 +43,7 @@ function draw() { // define a function called 'draw'
     const barWidth = canvas.width / data.length; // define a bar width
 
     for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-        const height = (data[i] / 255) * canvas.height;
+        const height = (data[i] / 255) * canvas.height / 2;
 
         ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
         ctx.fillRect(
