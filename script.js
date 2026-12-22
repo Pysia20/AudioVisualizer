@@ -17,8 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
         source.connect(analyzer); // connect analyzer to the audio
         analyzer.connect(audioCtx.destination); // send to your speakers
 
-        analyzer.fftSize = 64; // scary fast fourier transform, the math that lets this happen
-        analyzer.smoothingTimeConstant = 0.6;
+        analyzer.fftSize = 256; // scary fast fourier transform, the math that lets this happen
+        analyzer.smoothingTimeConstant = 0.45;
 
         data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
