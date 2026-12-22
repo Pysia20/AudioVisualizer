@@ -44,12 +44,17 @@ function draw() { // define a function called 'draw'
 
     const barWidth = (canvas.width / 2) / data.length; // define a bar width
 
-    for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-        const height = (data[data.length - i] / 255) * canvas.height / 2;
-        const nextHeight = (data[data.length - i - 1] / 255) * canvas.height / 2;
+    let prevHeight = 1;
 
-        const brightness = (height / (canvas.height / 3)) * 100
-        const clampedBrightness = Math.min(Math.max(40, brightness), 80);
+    for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
+        const height = (data[data.length - i] / 255) * canvas.height / 2 || 1;
+        const nextHeight = (data[data.length - i - 1] / 255) * canvas.height / 2 || 1;
+
+
+        const brightness = (height / prevHeight) * 50
+        const clampedBrightness = Math.min(Math.max(40, brightness), 60);
+        console.log(clampedBrightness);
+        prevHeight = height;
 
         ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, ${clampedBrightness}%)`;
         ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, ${clampedBrightness}%)`;
