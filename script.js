@@ -23,7 +23,7 @@ audio.onplay = () => { // upon playing the song
         source.connect(analyzer); // connect analyzer to the audio 
         analyzer.connect(audioCtx.destination); // send to your speakers
 
-        analyzer.fftSize = 128; // scary fast fourier transform, the math that lets this happen
+        analyzer.fftSize = 64; // scary fast fourier transform, the math that lets this happen
         analyzer.smoothingTimeConstant = 0.6;
 
         data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
@@ -48,10 +48,16 @@ function draw() { // define a function called 'draw'
         ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
         ctx.fillRect(
             i * barWidth,
-            canvas.height - height,
+            canvas.height / 2 - height + 1,
             barWidth - 1,
             height
         ); // create one bar!
+        ctx.fillRect(
+            i * barWidth,
+            canvas.height / 2 + height,
+            barWidth - 1,
+            -height
+        ); // create two bar!
     }
 
     requestAnimationFrame(draw);
