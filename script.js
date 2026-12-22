@@ -48,11 +48,11 @@ function draw() { // define a function called 'draw'
         const height = (data[data.length - i] / 255) * canvas.height / 2;
         const nextHeight = (data[data.length - i - 1] / 255) * canvas.height / 2;
 
-        const brightness = (height / (canvas.height / 2)) * 50
+        const brightness = (height / (canvas.height / 3)) * 100
         const clampedBrightness = Math.min(Math.max(40, brightness), 80);
 
         ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, ${clampedBrightness}%)`;
-        ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+        ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, ${clampedBrightness}%)`;
         ctx.lineWidth = 2.5;
 
         ctx.beginPath();
