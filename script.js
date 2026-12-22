@@ -53,7 +53,6 @@ function draw() { // define a function called 'draw'
 
         const brightness = (height / prevHeight) * 50
         const clampedBrightness = Math.min(Math.max(40, brightness), 60);
-        console.log(clampedBrightness);
         prevHeight = height;
 
         ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, ${clampedBrightness}%)`;
