@@ -44,8 +44,15 @@ function draw() { // define a function called 'draw'
 
     for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
         const height = (data[data.length - i] / 255) * canvas.height / 2;
+        const nextHeight = (data[data.length - i - 1] / 255) * canvas.height / 2;
 
         ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+
+        ctx.beginPath();
+        ctx.moveTo((i * barWidth) + 1, (canvas.height / 2) + height);
+        ctx.lineTo(((i + 1) * barWidth) + 1, (canvas.height / 2) + nextHeight);
+        ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+        ctx.stroke();
 
         //Left side
         ctx.fillRect(
