@@ -7,20 +7,14 @@ let audioCtx; // lets us interact with the browser's audio
 let analyzer; // the audio analyzer!
 let data; // frequency data
 
-file.onchange = () => { // makes the function run whenever you upload a file
-    if (!file.files.length) return; // only run if a file was selected
-
-    audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
-};
-
-audio.onplay = () => { // upon playing the song
+document.addEventListener("DOMContentLoaded", () => {
     if (!audioCtx) { // make sure everything is only initialized once
         audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
 
         const source = audioCtx.createMediaElementSource(audio); // audio source
         analyzer = audioCtx.createAnalyser();
 
-        source.connect(analyzer); // connect analyzer to the audio 
+        source.connect(analyzer); // connect analyzer to the audio
         analyzer.connect(audioCtx.destination); // send to your speakers
 
         analyzer.fftSize = 64; // scary fast fourier transform, the math that lets this happen
@@ -30,7 +24,15 @@ audio.onplay = () => { // upon playing the song
 
         draw();
     }
+})
 
+file.onchange = () => { // makes the function run whenever you upload a file
+    if (!file.files.length) return; // only run if a file was selected
+
+    audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
+};
+
+audio.onplay = () => { // upon playing the song
     audioCtx.resume();
 };
 
@@ -49,8 +51,26 @@ function draw() { // define a function called 'draw'
         ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
 
         ctx.beginPath();
+        ctx.moveTo((i * barWidth) + 1, (canvas.height / 2) - height);
+        ctx.lineTo(((i + 1) * barWidth) + 1, (canvas.height / 2) - nextHeight);
+        ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+        ctx.stroke();
+
+        ctx.beginPath();
         ctx.moveTo((i * barWidth) + 1, (canvas.height / 2) + height);
         ctx.lineTo(((i + 1) * barWidth) + 1, (canvas.height / 2) + nextHeight);
+        ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(canvas.width - (i * barWidth) - 1, (canvas.height / 2) - height);
+        ctx.lineTo(canvas.width - ((i + 1) * barWidth) - 1, (canvas.height / 2) - nextHeight);
+        ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(canvas.width - (i * barWidth) - 1, (canvas.height / 2) + height);
+        ctx.lineTo(canvas.width - ((i + 1) * barWidth) - 1, (canvas.height / 2) + nextHeight);
         ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
         ctx.stroke();
 
