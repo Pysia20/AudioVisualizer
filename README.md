@@ -6,7 +6,7 @@
 
 ### Audio Visualizer website with song loading
 Made for HackClub Advent based on thier tutorial,
-[Live FIXFIXFIX LATER Demo]()
+[Live Demo](https://pysia20.github.io/AudioVisualizer/)
 
 </div>
 
